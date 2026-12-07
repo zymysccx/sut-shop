@@ -1,0 +1,48 @@
+- id: normal_one
+  items:
+    - product_id: 8
+      quantity: 2
+      unit_price_cents: 19900
+  expected_status: 201
+  expected_total_cents: 37800
+  smoke: true
+  destructive: false
+
+- id: qty_min_boundary
+  items:
+    - product_id: 8
+      quantity: 1
+      unit_price_cents: 19900
+  expected_status: 201
+  expected_total_cents: 19900
+  smoke: false
+  destructive: false
+
+- id: qty_max_boundary
+  items:
+    - product_id: 5
+      quantity: 99
+      unit_price_cents: 1990
+  expected_status: 201
+  expected_total_cents: 195010
+  smoke: false
+  destructive: true
+
+- id: out_of_stock
+  items:
+    - product_id: 6
+      quantity: 1
+      unit_price_cents: 89900
+  expected_status: 400
+  expected_detail: 库存
+  smoke: true
+  destructive: false
+
+- id: product_not_found
+  items:
+    - product_id: 999999
+      quantity: 1
+  expected_status: 404
+  expected_detail: 不存在
+  smoke: false
+  destructive: false

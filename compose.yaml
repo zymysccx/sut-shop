@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    environment:
+      DATABASE_URL: "sqlite:////data/shop.db"
+    volumes:
+      - shop-data:/data
+    ports:
+      - "8001:8000"          # 本机 8000 还被你的 uvicorn 占着，所以映射到 8001
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    build: .
+    command: ["python", "-m", "pytest", "-v", "--alluredir=/app/allure-results", "--clean-alluredir"]
+    environment:
+      SUT_BASE_URL: "http://app:8000"
+      SHOP_DB: "/data/shop.db"
+    volumes:
+      - shop-data:/data
+      - ./allure-results:/app/allure-results
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  shop-data:

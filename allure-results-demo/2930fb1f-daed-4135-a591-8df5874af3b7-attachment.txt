@@ -1,0 +1,3 @@
+status=200
+
+{"access_token":"eyJ1aWQiOiAxLCAiZXhwIjogMTc5NjYyMzM0MX0.3d1c35b46fd6b484ff28105d8bb56e43d75b7becb7e83231fa308ad0e6855468","token_type":"bearer","expires_in":86400}
