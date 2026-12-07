@@ -1,5 +1,7 @@
 # SUT Shop API —— 你的被测系统
 
+[![tests](https://github.com/zymysccx/sut-shop/actions/workflows/test.yml/badge.svg)](https://github.com/zymysccx/sut-shop/actions/workflows/test.yml)
+
 一个用 FastAPI + SQLite 写的迷你电商后端，专门给你练接口测试用的。
 它不是一个"教学项目"，而是一个**靶子**：你不需要读懂它每一行，你只需要会调它、会测它、会发现它的毛病。
 
